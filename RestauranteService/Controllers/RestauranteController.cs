@@ -18,18 +18,18 @@ public class RestauranteController : ControllerBase
     private readonly IRestauranteRepository _repository;
     private readonly IMapper _mapper;
     private readonly IItemHttpClient _itemHttpClient;
-    private readonly IMessageBusClient _messageBusClient;
+   // private readonly IMessageBusClient _messageBusClient;
 
     public RestauranteController(
         IRestauranteRepository repository,
         IMapper mapper,
-        IItemHttpClient itemClient,
-        IMessageBusClient messageBusClient)
+        IItemHttpClient itemClient)
+        //IMessageBusClient messageBusClient)
     {
         _repository = repository;
         _mapper = mapper;
         _itemHttpClient = itemClient;
-        _messageBusClient = messageBusClient;
+       // _messageBusClient = messageBusClient;
     }
 
     [HttpGet]
@@ -65,9 +65,9 @@ public class RestauranteController : ControllerBase
 
         await _itemHttpClient.EnviaRestauranteParaItem(restauranteReadDto);
 
-        var restaurantePublishedDto = _mapper.Map<RestaurantePublishedDto>(restauranteReadDto);
-        restaurantePublishedDto.Evento = "Restaurante_Published";
-        _messageBusClient.PublishRestaurante(restaurantePublishedDto);
+        //var restaurantePublishedDto = _mapper.Map<RestaurantePublishedDto>(restauranteReadDto);
+        //restaurantePublishedDto.Evento = "Restaurante_Published";
+       // _messageBusClient.PublishRestaurante(restaurantePublishedDto);
 
 
         return CreatedAtRoute(nameof(GetRestauranteById), new { restauranteReadDto.Id }, restauranteReadDto);

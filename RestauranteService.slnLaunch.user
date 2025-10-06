@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Novo Perfil",
+    "Projects": [
+      {
+        "Path": "RestauranteService\\RestauranteService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ItemService\\ItemService.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

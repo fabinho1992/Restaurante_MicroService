@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using ItemService.Data;
 using ItemService.Dtos;
@@ -27,8 +27,11 @@ public class RestauranteController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult TestInboundConnection()
+    public ActionResult RecebeRestauranteDoRestauranteService(RestauranteReadDto dto)
     {
-        return Ok("Conex�o ok!");
+
+        Console.WriteLine($"🎯 RECEBIDO NO ITEMSERVICE - ID: {dto.Id}, Nome: {dto.Nome}");
+        Console.WriteLine($"📍 Endereço: {dto.Endereco}, Site: {dto.Site}");
+        return Ok("Conexão ok!");
     }
 }
